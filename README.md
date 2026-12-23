@@ -68,26 +68,15 @@ hw1_sentiment_analysis/
 ├── src/
 │   ├── __init__.py
 │   ├── data_prep.py        # Đọc TSV rsplit, kiểm toán 252 dòng, khử trùng lặp 3 mức, chia 70/15/15 theo leak_group
-│   ├── eda.py              # EDA chỉ trên Train (fig01..fig05), ablation tiền xử lý P0..P5 (fig06)
+│   ├── eda.py              # EDA chỉ trên Train (fig01 đến fig05), ablation tiền xử lý P0..P5 (fig06)
 │   ├── modeling.py         # 14 thuật toán (9 Lab03 Core + 5 Mở rộng) + Dummy, vectorizer đồng nhất
 │   ├── evaluation.py       # Tuning Val, 5-fold CV, DT depth curve, Refit 85%, Test, Wilcoxon/McNemar & lỗi
-│   └── visualization.py    # Vẽ 9 biểu đồ đánh giá (fig07..fig15)
+│   └── visualization.py    # Vẽ 9 biểu đồ đánh giá (fig07 đến fig15)
 ├── tests/
 │   ├── test_data_eda.py
 │   └── test_modeling_eval.py
 ├── results/
-│   ├── data_statistics.csv
-│   ├── preprocessing_ablation.csv
-│   ├── tuning_val_results.csv
-│   ├── selected_configs.csv
-│   ├── decision_tree_depth.csv
-│   ├── cv_stability_results.csv
-│   ├── final_test_results.csv
-│   ├── statistical_tests.csv
-│   ├── all_experiments_summary.csv
-│   ├── domain_breakdown_test.csv
-│   └── error_analysis_test.csv
-└── figures/                # fig01_eda_overview.png ... fig15_roc_pr_curves.png
+└── figures/                # fig01_eda_overview.png đến fig15_roc_pr_curves.png
 ```
 
 ---
@@ -103,7 +92,7 @@ hw1_sentiment_analysis/
 
 - **Tiền xử lý (chọn trên Validation):** `P5_Clean_SentimentSW_Lemma` (giữ 37 từ phủ định/tương phản/cường độ + lemmatization) đạt Mean Validation `F1 = 0,8366` (so với `P2_Clean_StandardSW = 0,7870`).
 - **Top cấu hình trên Test:**
-  - Hạng #1: **`Stacking` (`BoW`, `final_estimator__C=1.0`)** — `F1 = 0,8368` (95% CI `[0,802; 0,873]`), `Accuracy = 0,8397`, `ROC_AUC = 0,9027`, `PR_AUC = 0,9128`, `LogLoss = 0,4027`, **`Brier = 0,1193`**. Cũng đứng **#1 trên 5-fold CV** (`CV F1 = 0,8464 ± 0,0177`).
+  - Hạng #1(Peakkk): **`Stacking` (`BoW`, `final_estimator__C=1.0`)** — `F1 = 0,8368` (95% CI `[0,802; 0,873]`), `Accuracy = 0,8397`, `ROC_AUC = 0,9027`, `PR_AUC = 0,9128`, `LogLoss = 0,4027`, **`Brier = 0,1193`**. Cũng đứng **#1 trên 5-fold CV** (`CV F1 = 0,8464 ± 0,0177`).
   - Hạng #2: **`Soft Voting` (`BoW`, `weights=[2,1.5,1.5,1.5,1]`)** — `F1 = 0,8349`, `Accuracy = 0,8375`, **`ROC_AUC = 0,9040`**, **`LogLoss = 0,4020`**.
   - Hạng #3: **`Complement NB` (`BoW`, `alpha=0.5`)** — `F1 = 0,8329`, `Accuracy = 0,8397`, `ROC_AUC = 0,8997` (`~0,13s` huấn luyện).
   - Hạng #4 (tốt nhất trong `Lab03 Core`): **`Naive Bayes` (`BoW`, `alpha=0.5`)** — `F1 = 0,8290`, `Accuracy = 0,8352`, `ROC_AUC = 0,8997`.
@@ -113,7 +102,7 @@ hw1_sentiment_analysis/
 - **Kiểm định thống kê:** chênh lệch trung bình `TF-IDF - BoW = -0,0037` F1 (Wilcoxon `p = 0,5830` cho F1, `p = 0,5879` cho `ROC_AUC`); McNemar giữa `#1 Stacking (BoW)` và `#4 Naive Bayes (BoW)` cho `p_Holm = 1,0000`.
 
 ### Các điểm nổi bật trong thiết kế thực nghiệm
-1. **Kiến trúc hai tầng bám sát `Lab03` kết hợp mở rộng có chủ đích:** bao phủ đầy đủ 9 thuật toán cốt lõi của `Lab03`, đồng thời bổ sung 5 mô hình chuyên biệt cho văn bản thưa giúp `Stacking (BoW)` đạt `F1 = 0,8368`, `Brier = 0,1193`.
+1. **Kiến trúc hai tầng bám sát kiến thức trong`Lab03`(đã học được trước đó) kết hợp mở rộng có chủ đích:** bao phủ đầy đủ 9 thuật toán cốt lõi của `Lab03`, đồng thời bổ sung 5 mô hình chuyên biệt cho văn bản thưa giúp `Stacking (BoW)` đạt `F1 = 0,8368`, `Brier = 0,1193`.
 2. **So sánh BoW vs TF-IDF có kiểm soát:** khóa đồng nhất `ngram_range=(1, 2)`, `min_df=1` bên trong `sklearn.pipeline.Pipeline`, ngăn rò rỉ từ vựng giữa các tập và đo chính xác thời gian huấn luyện/dự đoán end-to-end.
 3. **Tuning gọn ưu tiên mặc định + 5-fold Stratified Group CV:** dùng lưới 142 lượt thử với cấu hình mặc định tại `Candidate_ID = 0` để tránh quá khớp trên 445 mẫu Validation, đồng thời kiểm chứng độ ổn định bằng 5-fold CV (xác nhận `Stacking (BoW)` nhất quán đứng #1 trên cả CV lẫn Test).
 4. **Đánh giá xác suất, kiểm định & phân tích lỗi toàn diện:** bổ sung `PR_AUC`, `LogLoss`, `Brier`, ROC/PR curves (`fig15`), đường cong quá khớp `Decision Tree` (`fig08`), kiểm định Wilcoxon + McNemar (Holm), phân tích 2.479 lượt lỗi trên 28 cấu hình tuned (`fig14`), chạy offline hoàn toàn và khóa chất lượng bằng 17 unit test `pytest`.
