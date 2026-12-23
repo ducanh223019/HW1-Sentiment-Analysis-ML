@@ -1,0 +1,6 @@
+Test_Type,Comparison,Metric,Statistic,Delta_Or_Diff,B_A_Only,C_B_Only,P_Value,P_Holm,Significant_005
+Wilcoxon,"TF-IDF vs BoW (F1, n=14 cặp)",F1,43.0,-0.0037226704676789507,,,0.5830078125,0.5830078125,False
+Wilcoxon,"TF-IDF vs BoW (ROC_AUC, n=13 cặp)",ROC_AUC,37.0,0.00033082159778990554,,,0.587890625,0.587890625,False
+McNemar,#1 Stacking (BoW) vs #2 Soft Voting (BoW),Accuracy_Paired,1.0,1.0,3.0,2.0,1.0,1.0,False
+McNemar,Stacking (BoW) vs Best Lab03 Core Naive Bayes (BoW),Accuracy_Paired,0.03571428571428571,2.0,15.0,13.0,0.8501067391385259,1.0,False
+McNemar,Stacking (BoW) vs Stacking (TF-IDF),Accuracy_Paired,4.0,4.0,7.0,3.0,0.34375,1.0,False

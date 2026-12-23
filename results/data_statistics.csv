@@ -1,0 +1,6 @@
+Split,Total,Negative,Positive,Amazon,IMDb,Yelp
+Raw,3000,1500,1500,1000,1000,1000
+Deduplicated,2967,1482,1485,980,993,994
+Train,2079,1035,1044,688,695,696
+Validation,445,225,220,145,150,150
+Test,443,222,221,147,148,148

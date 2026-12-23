@@ -1,0 +1,11 @@
+Algorithm,Feature,Max_Depth,Hyperparameters,Split,Train_F1,Val_F1,Generalization_Gap
+Decision Tree,BoW,5,"{""max_depth"": 5}",Validation,0.7286027798098025,0.7118055555555556,0.0167972242542469
+Decision Tree,BoW,10,"{""max_depth"": 10}",Validation,0.5608247422680412,0.48344370860927155,0.0773810336587697
+Decision Tree,BoW,20,"{""max_depth"": 20}",Validation,0.6917293233082706,0.6172106824925816,0.07451864081568904
+Decision Tree,BoW,40,"{""max_depth"": 40}",Validation,0.7902665121668598,0.6923076923076923,0.09795881985916755
+Decision Tree,BoW,None,"{""max_depth"": null}",Validation,1.0,0.7463414634146341,0.25365853658536586
+Decision Tree,TF-IDF,5,"{""max_depth"": 5}",Validation,0.7296011708744969,0.7093425605536332,0.020258610320863735
+Decision Tree,TF-IDF,10,"{""max_depth"": 10}",Validation,0.5336134453781513,0.4605263157894737,0.07308712958867758
+Decision Tree,TF-IDF,20,"{""max_depth"": 20}",Validation,0.6867545511613308,0.6071428571428571,0.07961169401847368
+Decision Tree,TF-IDF,40,"{""max_depth"": 40}",Validation,0.7944572748267898,0.6846361185983828,0.10982115622840705
+Decision Tree,TF-IDF,None,"{""max_depth"": null}",Validation,1.0,0.7534883720930232,0.24651162790697678
